@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kitchen Rules & Professional Standards</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --black: #0a0a0a;
+    --charcoal: #1a1a1a;
+    --steel: #2a2a2a;
+    --border: #333333;
+    --amber: #f59e0b;
+    --amber-dim: #92400e;
+    --red: #ef4444;
+    --red-dim: #7f1d1d;
+    --green: #22c55e;
+    --green-dim: #14532d;
+    --white: #f5f5f5;
+    --muted: #9ca3af;
+    --tag-safety: #ef4444;
+    --tag-hygiene: #3b82f6;
+    --tag-conduct: #a855f7;
+    --tag-teamwork: #22c55e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; min-height: 100vh; }
+  .screen.active { display: flex; flex-direction: column; }
+
+  /* ── PROGRESS BAR ── */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: var(--amber);
+    transition: width 0.4s ease;
+    z-index: 100;
+  }
+
+  /* ── SLIDE COUNTER ── */
+  #slide-counter {
+    position: fixed;
+    top: 12px; right: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    z-index: 100;
+    display: none;
+  }
+
+  /* ── CATEGORY PILL ── */
+  .category-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .cat-safety   { background: var(--tag-safety);   color: #fff; }
+  .cat-hygiene  { background: var(--tag-hygiene);  color: #fff; }
+  .cat-conduct  { background: var(--tag-conduct);  color: #fff; }
+  .cat-teamwork { background: var(--tag-teamwork); color: #fff; }
+
+  /* ══════════════════════════════
+     TITLE SCREEN
+  ══════════════════════════════ */
+  #screen-title {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 24px;
+    background: radial-gradient(ellipse at center, #1a1a1a 0%, #0a0a0a 70%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #screen-title::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.015) 40px,
+      rgba(255,255,255,0.015) 41px
+    );
+  }
+
+  .title-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .title-main {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 10vw, 96px);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .title-main span {
+    color: var(--amber);
+    display: block;
+  }
+
+  .title-sub {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 400px;
+    margin: 16px auto 40px;
+    line-height: 1.6;
+  }
+
+  .btn-primary {
+    background: var(--amber);
+    color: var(--black);
+    border: none;
+    padding: 14px 36px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-primary:hover { background: #fbbf24; }
+  .btn-primary:active { transform: scale(0.98); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 12px 28px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    margin-left: 12px;
+  }
+  .btn-secondary:hover { border-color: var(--amber); color: var(--amber); }
+
+  .title-rule-count {
+    margin-top: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ══════════════════════════════
+     RULE SLIDES
+  ══════════════════════════════ */
+  .rule-screen {
+    padding: 52px 24px 100px;
+    max-width: 720px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .rule-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: -16px;
+  }
+
+  .rule-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 7vw, 56px);
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  /* Reveal blocks */
+  .reveal-block {
+    background: var(--charcoal);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .reveal-trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--white);
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: background 0.2s;
+    text-align: left;
+  }
+
+  .reveal-trigger:hover { background: var(--steel); }
+
+  .reveal-trigger .icon {
+    font-size: 18px;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+    margin-left: 12px;
+  }
+
+  .reveal-trigger.open .icon { transform: rotate(180deg); }
+
+  .reveal-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+  }
+
+  .reveal-content.open {
+    max-height: 500px;
+  }
+
+  .reveal-inner {
+    padding: 0 20px 20px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #d1d5db;
+  }
+
+  .reveal-inner ul {
+    padding-left: 20px;
+    margin-top: 8px;
+  }
+
+  .reveal-inner li { margin-bottom: 4px; }
+
+  .consequence-box {
+    background: rgba(239,68,68,0.08);
+    border-left: 3px solid var(--red);
+    padding: 12px 16px;
+    border-radius: 0 4px 4px 0;
+    margin-top: 8px;
+    font-size: 14px;
+    color: #fca5a5;
+  }
+
+  .industry-box {
+    background: rgba(245,158,11,0.08);
+    border-left: 3px solid var(--amber);
+    padding: 12px 16px;
+    border-radius: 0 4px 4px 0;
+    margin-top: 8px;
+    font-size: 14px;
+    color: #fde68a;
+  }
+
+  /* Scenario */
+  .scenario-block {
+    background: var(--steel);
+    border: 1px solid var(--amber-dim);
+    border-radius: 4px;
+    padding: 20px;
+    margin-top: 16px;
+  }
+
+  .scenario-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--amber);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .scenario-question {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+
+  .scenario-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .scenario-btn {
+    background: var(--charcoal);
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 12px 16px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 14px;
+    text-align: left;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .scenario-btn:hover:not(:disabled) { border-color: var(--amber); }
+  .scenario-btn.correct { background: var(--green-dim); border-color: var(--green); color: #86efac; }
+  .scenario-btn.wrong   { background: var(--red-dim);   border-color: var(--red);   color: #fca5a5; }
+  .scenario-btn:disabled { cursor: default; opacity: 0.7; }
+
+  .scenario-feedback {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 12px 16px;
+    border-radius: 3px;
+    display: none;
+  }
+  .scenario-feedback.show { display: block; }
+  .scenario-feedback.correct { background: rgba(34,197,94,0.1); color: #86efac; border: 1px solid var(--green-dim); }
+  .scenario-feedback.wrong   { background: rgba(239,68,68,0.1); color: #fca5a5; border: 1px solid var(--red-dim); }
+
+  /* Navigation */
+  .nav-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(10,10,10,0.95);
+    border-top: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(8px);
+    z-index: 50;
+  }
+
+  .nav-btn {
+    background: var(--steel);
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 10px 20px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { border-color: var(--amber); color: var(--amber); }
+  .nav-btn:disabled { opacity: 0.3; cursor: default; }
+  .nav-btn.next-btn { background: var(--amber); color: var(--black); border-color: var(--amber); }
+  .nav-btn.next-btn:hover { background: #fbbf24; }
+
+  .nav-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .nav-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    padding: 0;
+  }
+  .nav-dot.active { background: var(--amber); transform: scale(1.3); }
+  .nav-dot.visited { background: var(--muted); }
+
+  /* ══════════════════════════════
+     FILTER VIEW
+  ══════════════════════════════ */
+  #screen-filter {
+    padding: 52px 24px 80px;
+    max-width: 720px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .filter-header {
+    margin-bottom: 28px;
+  }
+
+  .filter-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    color: var(--white);
+  }
+
+  .filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .filter-tab {
+    padding: 8px 16px;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+  .filter-tab:hover, .filter-tab.active { color: var(--black); }
+  .filter-tab[data-cat="all"].active    { background: var(--white); border-color: var(--white); }
+  .filter-tab[data-cat="safety"].active { background: var(--tag-safety); border-color: var(--tag-safety); }
+  .filter-tab[data-cat="hygiene"].active{ background: var(--tag-hygiene); border-color: var(--tag-hygiene); }
+  .filter-tab[data-cat="conduct"].active{ background: var(--tag-conduct); border-color: var(--tag-conduct); }
+  .filter-tab[data-cat="teamwork"].active{background: var(--tag-teamwork);border-color: var(--tag-teamwork);}
+
+  .rule-card {
+    background: var(--charcoal);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 18px 20px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .rule-card:hover { border-color: var(--amber); }
+
+  .rule-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+
+  .rule-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .rule-card-arrow {
+    color: var(--amber);
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-left: 12px;
+    margin-top: 2px;
+  }
+
+  /* ══════════════════════════════
+     QUIZ SCREEN
+  ══════════════════════════════ */
+  #screen-quiz {
+    padding: 52px 24px 100px;
+    max-width: 720px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .quiz-header {
+    margin-bottom: 28px;
+  }
+
+  .quiz-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--white);
+  }
+
+  .quiz-progress-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--amber);
+    margin-top: 4px;
+  }
+
+  .quiz-q-block {
+    background: var(--charcoal);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+  }
+
+  .quiz-question {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: var(--white);
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .quiz-opt {
+    background: var(--steel);
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 13px 18px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 14px;
+    text-align: left;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--amber); }
+  .quiz-opt.correct { background: var(--green-dim); border-color: var(--green); color: #86efac; }
+  .quiz-opt.wrong   { background: var(--red-dim);   border-color: var(--red);   color: #fca5a5; }
+  .quiz-opt:disabled { cursor: default; }
+
+  .quiz-feedback {
+    margin-top: 16px;
+    padding: 14px 18px;
+    border-radius: 3px;
+    font-size: 14px;
+    line-height: 1.6;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct { background: rgba(34,197,94,0.1); color: #86efac; border: 1px solid var(--green-dim); }
+  .quiz-feedback.wrong   { background: rgba(239,68,68,0.1); color: #fca5a5; border: 1px solid var(--red-dim); }
+
+  #quiz-next-btn {
+    margin-top: 16px;
+    display: none;
+  }
+
+  /* ══════════════════════════════
+     CHECKLIST SCREEN
+  ══════════════════════════════ */
+  #screen-checklist {
+    padding: 52px 24px 100px;
+    max-width: 720px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .checklist-header {
+    margin-bottom: 28px;
+  }
+
+  .checklist-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--white);
+  }
+
+  .checklist-header p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 6px;
+    line-height: 1.6;
+  }
+
+  .checklist-item {
+    background: var(--charcoal);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin-bottom: 8px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .checklist-item:hover { border-color: var(--muted); }
+
+  .checklist-item.checked {
+    border-color: var(--green);
+    background: rgba(34,197,94,0.05);
+  }
+
+  .checklist-item.needs-work {
+    border-color: var(--amber);
+    background: rgba(245,158,11,0.05);
+  }
+
+  .check-box {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--border);
+    border-radius: 3px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+    transition: all 0.2s;
+    font-size: 14px;
+  }
+
+  .checklist-item.checked   .check-box { background: var(--green); border-color: var(--green); }
+  .checklist-item.needs-work .check-box { background: var(--amber-dim); border-color: var(--amber); }
+
+  .checklist-item-text {
+    flex: 1;
+  }
+
+  .checklist-item-text strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 3px;
+  }
+
+  .checklist-item-text span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .checklist-toggle-area {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .toggle-btn {
+    background: var(--steel);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 4px 10px;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s;
+  }
+  .toggle-btn.yes:hover { background: var(--green-dim); border-color: var(--green); color: #86efac; }
+  .toggle-btn.no:hover  { background: var(--amber-dim); border-color: var(--amber); color: #fde68a; }
+
+  .checklist-summary {
+    background: var(--charcoal);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+    margin-top: 20px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .summary-stat {
+    text-align: center;
+    flex: 1;
+    min-width: 80px;
+  }
+
+  .summary-stat .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    line-height: 1;
+  }
+
+  .summary-stat .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .summary-stat.green .num { color: var(--green); }
+  .summary-stat.amber .num { color: var(--amber); }
+  .summary-stat.muted .num { color: var(--muted); }
+
+  /* ══════════════════════════════
+     RESULTS SCREEN
+  ══════════════════════════════ */
+  #screen-results {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px;
+  }
+
+  .results-score {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 100px;
+    color: var(--amber);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .results-label {
+    font-size: 14px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .results-message {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--white);
+    max-width: 400px;
+    margin: 0 auto 32px;
+    line-height: 1.6;
+  }
+
+  /* ══════════════════════════════
+     GLOBAL NAV (top)
+  ══════════════════════════════ */
+  .top-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    background: rgba(10,10,10,0.9);
+    border-bottom: 1px solid var(--border);
+    z-index: 99;
+    gap: 8px;
+    backdrop-filter: blur(8px);
+  }
+
+  .top-nav-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 6px 12px;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s;
+  }
+  .top-nav-btn:hover, .top-nav-btn.active { border-color: var(--amber); color: var(--amber); }
+
+  .top-nav-spacer { flex: 1; }
+</style>
+</head>
+<body>
+
+<div id="progress-bar" style="width:0%"></div>
+<div id="slide-counter"></div>
+
+<!-- ══ TOP NAV (shown during lesson) ══ -->
+<div class="top-nav" id="top-nav" style="display:none">
+  <button class="top-nav-btn" onclick="showScreen('screen-filter')">Browse Rules</button>
+  <button class="top-nav-btn" onclick="startQuiz()">Quiz</button>
+  <button class="top-nav-btn" onclick="showScreen('screen-checklist')">Checklist</button>
+  <div class="top-nav-spacer"></div>
+  <button class="top-nav-btn" onclick="showScreen('screen-title')" style="color:#555">Exit</button>
+</div>
+
+<!-- ══════════════════════════════════
+     TITLE SCREEN
+══════════════════════════════════ -->
+<div id="screen-title" class="screen active">
+  <div style="position:relative;z-index:1;text-align:center;">
+    <div class="title-eyebrow">Leeds City College — Printworks Campus</div>
+    <div class="title-main">Kitchen<span>Rules</span></div>
+    <p class="title-sub">Professional standards for the kitchen environment. These are not just classroom rules — they are industry expectations.</p>
+    <div>
+      <button class="btn-primary" onclick="startLesson()">Start Lesson</button>
+      <button class="btn-secondary" onclick="showScreen('screen-filter')">Browse Rules</button>
+    </div>
+    <div class="title-rule-count">9 rules · scenarios · quiz · self-assessment</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     RULE SLIDES (generated by JS)
+══════════════════════════════════ -->
+<div id="screen-rules" class="screen">
+  <div class="rule-screen" id="rule-content"></div>
+  <div class="nav-bar">
+    <button class="nav-btn" id="btn-prev" onclick="changeRule(-1)">← Back</button>
+    <div class="nav-dots" id="nav-dots"></div>
+    <button class="nav-btn next-btn" id="btn-next" onclick="changeRule(1)">Next →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     FILTER / BROWSE
+══════════════════════════════════ -->
+<div id="screen-filter" class="screen">
+  <div id="filter-content" style="padding:52px 24px 80px; max-width:720px; margin:0 auto; width:100%;">
+    <div class="filter-header">
+      <h2>Browse by Category</h2>
+    </div>
+    <div class="filter-tabs" id="filter-tabs"></div>
+    <div id="rule-cards"></div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showScreen('screen-title')">← Home</button>
+    <div></div>
+    <button class="nav-btn next-btn" onclick="startLesson()">Start Lesson →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     QUIZ SCREEN
+══════════════════════════════════ -->
+<div id="screen-quiz" class="screen">
+  <div class="quiz-header">
+    <h2>Quick Quiz</h2>
+    <div class="quiz-progress-text" id="quiz-progress-text">Question 1 of 5</div>
+  </div>
+  <div class="quiz-q-block">
+    <div class="quiz-question" id="quiz-question"></div>
+    <div class="quiz-options" id="quiz-options"></div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+    <button class="nav-btn next-btn" id="quiz-next-btn" onclick="nextQuizQ()">Next Question →</button>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showScreen('screen-title')">← Exit Quiz</button>
+    <div></div>
+    <div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     CHECKLIST SCREEN
+══════════════════════════════════ -->
+<div id="screen-checklist" class="screen">
+  <div style="padding:52px 24px 100px; max-width:720px; margin:0 auto; width:100%;">
+    <div class="checklist-header">
+      <h2>Self-Assessment</h2>
+      <p>Be honest. This is for you — it won't be shared unless you choose to show it.</p>
+    </div>
+    <div id="checklist-items"></div>
+    <div class="checklist-summary" id="checklist-summary">
+      <div class="summary-stat green"><div class="num" id="cs-yes">0</div><div class="label">Already doing</div></div>
+      <div class="summary-stat amber"><div class="num" id="cs-no">0</div><div class="label">Need to work on</div></div>
+      <div class="summary-stat muted"><div class="num" id="cs-blank">9</div><div class="label">Not answered</div></div>
+    </div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showScreen('screen-title')">← Home</button>
+    <div></div>
+    <button class="nav-btn next-btn" onclick="startQuiz()">Take Quiz →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     RESULTS SCREEN
+══════════════════════════════════ -->
+<div id="screen-results" class="screen">
+  <div>
+    <div class="results-score" id="results-score">0/5</div>
+    <div class="results-label">Quiz Complete</div>
+    <div class="results-message" id="results-message"></div>
+    <button class="btn-primary" onclick="startQuiz()">Try Again</button>
+    <button class="btn-secondary" onclick="showScreen('screen-checklist')" style="margin-top:12px; display:block; margin-left:auto; margin-right:auto; width:fit-content;">Go to Checklist</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════
+// DATA
+// ══════════════════════════
+const rules = [
+  {
+    id: 1,
+    title: "Punctuality",
+    category: "conduct",
+    expectation: "Arrive on time, ready and dressed in full uniform. If late, knock and wait outside until permitted in.",
+    why: "In a professional kitchen, timing is everything. Arriving late means missing crucial preparation time, causing delays for the entire team and ultimately affecting customer service.",
+    consequence: "Late arrivals may not be permitted to participate in the lesson, at the teacher's discretion. Persistent lateness will result in parent/guardian meetings.",
+    industry: "In industry, a chef who is late puts every other chef under pressure and risks the entire service. It is considered one of the most serious professional failings.",
+    scenario: {
+      q: "You arrive 8 minutes late but you're in full uniform. You walk straight in and sit down. What should you have done?",
+      options: [
+        { text: "Nothing — you're only 8 minutes late, that's fine.", correct: false, feedback: "Incorrect. Lateness of any amount is unprofessional. It disrupts the class and in industry would mean missing prep." },
+        { text: "Knocked and waited outside for the teacher to admit you.", correct: true, feedback: "Correct. Regardless of how late you are, you knock and wait. This is the expected procedure." },
+        { text: "Gone to the toilet first to avoid attention.", correct: false, feedback: "Incorrect. This makes the disruption worse and shows no accountability." },
+        { text: "Text a friend inside to open the door quietly.", correct: false, feedback: "Incorrect. Unauthorised entry causes distraction and bypasses the teacher's authority." }
+      ]
+    }
+  },
+  {
+    id: 2,
+    title: "Professional Appearance & Hygiene",
+    category: "hygiene",
+    expectation: "Clean, ironed uniform. No long nails, nail polish or false eyelashes. Hair tied back and fully covered. No strong scents — deodorant only.",
+    why: "Poor personal hygiene risks food contamination, breaches Environmental Health regulations, and damages the business's reputation. Customers will not trust food prepared by a chef who appears unclean.",
+    consequence: "Students not meeting hygiene standards will be excluded from the lesson. Parents/guardians will be contacted.",
+    industry: "Environmental Health Officers can shut a kitchen down for hygiene breaches. A chef's personal hygiene is not a personal choice — it is a legal requirement.",
+    scenario: {
+      q: "A student arrives with gel nails and hair down. They say their nails are covered in gel so they won't contaminate food. What's wrong with this reasoning?",
+      options: [
+        { text: "Nothing — if nails are covered, that's fine.", correct: false, feedback: "Incorrect. Gel nails can harbour bacteria underneath and can chip into food. They are not permitted regardless of coating." },
+        { text: "The reasoning ignores hair contamination entirely, and gel nails still break the rule.", correct: true, feedback: "Correct. Both are violations. Hair in food is one of the most common complaints in the industry." },
+        { text: "Only the hair matters — nails are a minor issue.", correct: false, feedback: "Incorrect. Both are equal violations. Nail contamination is taken seriously by Environmental Health." },
+        { text: "The rules only apply to qualified chefs, not students.", correct: false, feedback: "Incorrect. These standards apply to everyone in the kitchen, no exceptions." }
+      ]
+    }
+  },
+  {
+    id: 3,
+    title: "Correct Uniform",
+    category: "safety",
+    expectation: "Chef's trousers, jacket, apron, hat, and professional safety shoes with metal protection. Trainers or alternative trousers are not accepted.",
+    why: "Kitchen work involves sharp knives, hot liquids, and heavy equipment. Professional attire protects against burns, cuts, slips and falls.",
+    consequence: "Without proper uniform and footwear, you will not be admitted to the kitchen. Parents/guardians will be contacted and a formal meeting arranged.",
+    industry: "In industry, improper attire means being sent home immediately. Repeated offences put employment at risk — this is a health and safety legal requirement, not a preference.",
+    scenario: {
+      q: "A student forgets their safety shoes and comes in trainers. They've already travelled in and have no way to get the right shoes. What happens?",
+      options: [
+        { text: "They get a one-off pass because it was an honest mistake.", correct: false, feedback: "Incorrect. The rule has no exceptions. Trainers do not protect against knife drops or hot liquid spills." },
+        { text: "They are not admitted to the kitchen. Parents/guardians are contacted.", correct: true, feedback: "Correct. The consequence applies regardless of circumstances. This mirrors industry exactly — you cannot work without the right PPE." },
+        { text: "They can watch from the doorway.", correct: false, feedback: "Incorrect. Partially participating still puts them in proximity to hazards." },
+        { text: "The teacher lends them a spare pair.", correct: false, feedback: "Incorrect. There are no spare pairs. Students are responsible for their own equipment." }
+      ]
+    }
+  },
+  {
+    id: 4,
+    title: "Disrespectful Behaviour",
+    category: "conduct",
+    expectation: "No running, jumping, chewing gum, swearing, or disrespectful language. Do not talk whilst the teacher is speaking.",
+    why: "Professional kitchens are high-pressure and potentially dangerous environments. Lack of discipline can cause accidents, injuries, or ruined dishes. Respecting the chain of command is essential.",
+    consequence: "If anyone is disruptive, the cooking lesson will be stopped immediately and further disciplinary action will follow.",
+    industry: "In a professional kitchen, the Head Chef's authority is absolute during service. Talking over a senior chef, running, or causing distraction is grounds for immediate removal from the kitchen.",
+    scenario: {
+      q: "Two students are arguing about a task. It's getting loud. The teacher is explaining something to another group. What should the students do?",
+      options: [
+        { text: "Continue — it's a quick disagreement and the teacher is busy.", correct: false, feedback: "Incorrect. Loud disagreements distract others, disrupt the lesson, and create a dangerous environment." },
+        { text: "Stop immediately. Wait until the teacher is free, then raise the issue calmly.", correct: true, feedback: "Correct. Disputes are raised professionally and quietly, not in the middle of a session." },
+        { text: "One student should walk out to cool down.", correct: false, feedback: "Incorrect. Leaving the kitchen without permission creates its own issue and doesn't resolve anything." },
+        { text: "Ask the class to vote on who's right.", correct: false, feedback: "Incorrect. This is unprofessional and disrupts the whole group." }
+      ]
+    }
+  },
+  {
+    id: 5,
+    title: "Visitors & Friends",
+    category: "conduct",
+    expectation: "Students from other courses are not allowed in the kitchen. Friends cannot visit, open doors, or bring items during class without prior arrangement with the teacher.",
+    why: "Only authorised staff are permitted in professional kitchens. Extra people cause distractions, break food safety regulations, and slow down service.",
+    consequence: "Immediate contact with parents/guardians and a formal behaviour meeting with the Head of Department, Course Leader, and Teacher.",
+    industry: "Customers are never allowed in back-of-house. Even in industry, only staff with a specific role in that kitchen are permitted. This is both a food safety and insurance requirement.",
+    scenario: {
+      q: "Your friend needs to drop off your forgotten apron. They knock on the kitchen door. What is the correct process?",
+      options: [
+        { text: "Open the door quickly and grab it — it'll take 10 seconds.", correct: false, feedback: "Incorrect. Even a brief, well-intentioned visit breaks the rule. The door should not be opened by a student." },
+        { text: "Ignore the knock — they shouldn't be there.", correct: false, feedback: "Partially correct but not complete. You should inform the teacher so it can be handled properly." },
+        { text: "Tell the teacher in advance so they can organise the handover. Your friend leaves the item outside.", correct: true, feedback: "Correct. Any external handover must be pre-arranged with the teacher. The visitor does not enter or hold the door open." },
+        { text: "Wave through the window — they'll understand.", correct: false, feedback: "Incorrect. This doesn't resolve the situation and may leave your friend waiting with no guidance." }
+      ]
+    }
+  },
+  {
+    id: 6,
+    title: "Phones & Communication",
+    category: "conduct",
+    expectation: "Phones on silent at all times. Calls not permitted unless agreed in advance. Parents should be informed that you cannot answer during lessons.",
+    why: "In industry, phones are banned in kitchens. They distract from critical tasks, spread germs in food areas, and increase accident risk. A momentary distraction can cause serious burns or cuts.",
+    consequence: "Phone misuse will be reported. Parents/guardians will be contacted and a meeting held with department leaders.",
+    industry: "Many professional kitchens have zero tolerance on phones — not just silenced, but physically removed. This is non-negotiable in high-standard establishments.",
+    scenario: {
+      q: "A student's phone buzzes in their pocket three times. They check it quickly during a task. Why is this a problem even if nothing goes wrong?",
+      options: [
+        { text: "It's not a problem if they check it discreetly.", correct: false, feedback: "Incorrect. The issue isn't whether it's seen — it's the distraction from a task that could involve a hot pan or sharp knife." },
+        { text: "The distraction itself creates a safety risk, regardless of outcome.", correct: true, feedback: "Correct. A split-second loss of focus during a knife or heat-related task is all it takes for a serious injury." },
+        { text: "It's only a problem if they miss something the teacher says.", correct: false, feedback: "Incorrect. Distraction from the task itself — not just from instruction — is the risk." },
+        { text: "It's fine as long as the phone is face down.", correct: false, feedback: "Incorrect. The physical act of checking creates the distraction. Orientation doesn't change this." }
+      ]
+    }
+  },
+  {
+    id: 7,
+    title: "Teamwork & Respect",
+    category: "teamwork",
+    expectation: "Respect your teacher and classmates. Support each other, especially during kitchen closing and cleaning tasks.",
+    why: "Professional kitchens rely on strong teamwork. Every chef depends on others. Disrespect or lack of cooperation damages the team and lowers standards across the board.",
+    consequence: "Parents/guardians will be contacted immediately, and a behaviour meeting held with Department leadership.",
+    industry: "Chefs who cannot work well with others rarely succeed, regardless of culinary skill. The best kitchens function as unified teams where each member supports others without being asked.",
+    scenario: {
+      q: "One student finishes cleaning their station early. Most of the group are still working. What should they do?",
+      options: [
+        { text: "Wait by the door — they've done their share.", correct: false, feedback: "Incorrect. Nobody leaves until the whole kitchen is done. Waiting by the door is both unhelpful and against the rules." },
+        { text: "Ask the teacher if they can go.", correct: false, feedback: "Incorrect. Early departure isn't an option for one person — it puts more work on others." },
+        { text: "Ask a classmate what needs doing and help finish the kitchen.", correct: true, feedback: "Correct. This is exactly what's expected and what happens in industry. A clean kitchen is everyone's responsibility." },
+        { text: "Start on tomorrow's prep to look productive.", correct: false, feedback: "Incorrect. This doesn't help the team and may interfere with tomorrow's session." }
+      ]
+    }
+  },
+  {
+    id: 8,
+    title: "Cleaning & Closing the Kitchen",
+    category: "teamwork",
+    expectation: "Everyone stays until the kitchen is fully clean — floors brushed, equipment washed, stations reset. Nobody leaves until the whole group has finished.",
+    why: "A dirty kitchen causes food poisoning, accidents, and fines from inspectors. Leaving early puts more work on others and is unprofessional.",
+    consequence: "If a student leaves early, parents/guardians will be contacted immediately and a behaviour meeting held with the Head of Department, Course Leader, and Teacher.",
+    industry: "In industry, the close-down is as important as the cook. A brigade that leaves a dirty kitchen puts the next service at risk and may fail a health inspection.",
+    scenario: {
+      q: "A student has a bus to catch. They clean their own station quickly and try to leave 5 minutes before the rest of the group. What's the issue?",
+      options: [
+        { text: "No issue — they cleaned their own station.", correct: false, feedback: "Incorrect. Individual stations are only part of the close-down. Floors, equipment, and communal areas are shared responsibility." },
+        { text: "They should have arranged transport differently — this doesn't override the rule.", correct: true, feedback: "Correct. Travel arrangements are personal responsibility. The close-down rule applies to everyone, every session." },
+        { text: "The teacher should let them go since they were quick.", correct: false, feedback: "Incorrect. The teacher has no discretion to allow early departure — this would be inconsistent and unfair to others." },
+        { text: "They can make it up by helping more at the start next session.", correct: false, feedback: "Incorrect. That's not how close-down works — it's always the same session as the cooking." }
+      ]
+    }
+  },
+  {
+    id: 9,
+    title: "Reporting Problems",
+    category: "conduct",
+    expectation: "If you have concerns or something is troubling you, speak privately with your teacher. Safeguarding policies are in place and campus posters show the right contacts.",
+    why: "Problems must be reported quickly to protect safety and service quality. Ignoring issues can lead to accidents, food safety breaches, or team breakdown.",
+    consequence: "Reports are kept confidential and only shared with staff responsible for resolving the issue. Your privacy and wellbeing are respected throughout.",
+    industry: "A professional chef always takes responsibility. In any high-functioning kitchen, raising problems quickly is seen as strength, not weakness.",
+    scenario: {
+      q: "You notice something that concerns you about how a classmate has been treated. You don't want to cause trouble. What should you do?",
+      options: [
+        { text: "Say nothing — it's not your business.", correct: false, feedback: "Incorrect. Staying silent when something is wrong doesn't protect anyone. It can allow a situation to get worse." },
+        { text: "Speak to the teacher privately. You don't have to give your name if you're worried.", correct: true, feedback: "Correct. A private conversation with your teacher is always the right first step. Confidentiality is protected." },
+        { text: "Post about it to get others' opinions.", correct: false, feedback: "Incorrect. This could make the situation worse and could breach confidentiality for the person involved." },
+        { text: "Wait and see if it happens again.", correct: false, feedback: "Incorrect. Waiting allows harm to continue. Early reporting is always better." }
+      ]
+    }
+  }
+];
+
+// ══════════════════════════
+// QUIZ DATA
+// ══════════════════════════
+const quizQuestions = [
+  {
+    q: "What is the correct thing to do if you arrive late to the kitchen?",
+    options: ["Walk in quietly and sit down", "Knock and wait outside for the teacher", "Send a friend to tell the teacher", "Wait until break time"],
+    correct: 1,
+    feedback: "Always knock and wait. This is the expected procedure regardless of how late you are."
+  },
+  {
+    q: "Which of the following is a permitted item in the kitchen?",
+    options: ["Gel nails", "Deodorant", "Nail polish", "False eyelashes"],
+    correct: 1,
+    feedback: "Deodorant is permitted. Gel nails, nail polish, and false eyelashes all present contamination risks."
+  },
+  {
+    q: "Why are safety shoes with metal protection required — not trainers?",
+    options: ["They look more professional", "They protect against knife drops, spills, and heavy items", "They are easier to clean", "They are cheaper to replace"],
+    correct: 1,
+    feedback: "Safety shoes protect against the real hazards in a kitchen: dropped knives, hot liquid spills, and heavy equipment."
+  },
+  {
+    q: "What happens if a student leaves the kitchen before it is fully clean?",
+    options: [
+      "Nothing — as long as their station is clean",
+      "They miss the next lesson",
+      "Parents/guardians are contacted and a behaviour meeting is held",
+      "They lose marks for that session only"
+    ],
+    correct: 2,
+    feedback: "Early departure triggers a formal consequence: parent/guardian contact and a meeting with Department leadership."
+  },
+  {
+    q: "Why are phones banned in professional kitchens — not just silenced?",
+    options: [
+      "To save battery life",
+      "Because they spread germs, cause distraction, and increase accident risk",
+      "Because they are expensive and easily damaged",
+      "Because chefs prefer not to be disturbed"
+    ],
+    correct: 1,
+    feedback: "Phones in kitchens are a food safety issue (germs), a distraction hazard, and an accident risk around hot and sharp equipment."
+  }
+];
+
+// ══════════════════════════
+// STATE
+// ══════════════════════════
+let currentRule = 0;
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+let checklistState = Array(9).fill(null); // null | 'yes' | 'no'
+
+// ══════════════════════════
+// SCREEN MANAGEMENT
+// ══════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const inLesson = !['screen-title'].includes(id);
+  document.getElementById('top-nav').style.display = inLesson ? 'flex' : 'none';
+  document.getElementById('progress-bar').style.display = id === 'screen-rules' ? 'block' : 'none';
+  document.getElementById('slide-counter').style.display = id === 'screen-rules' ? 'block' : 'none';
+  window.scrollTo(0,0);
+}
+
+// ══════════════════════════
+// LESSON / RULE SLIDES
+// ══════════════════════════
+function startLesson() {
+  currentRule = 0;
+  renderRule();
+  showScreen('screen-rules');
+}
+
+function renderRule() {
+  const r = rules[currentRule];
+  const total = rules.length;
+  
+  // Progress bar
+  document.getElementById('progress-bar').style.width = ((currentRule + 1) / total * 100) + '%';
+  document.getElementById('slide-counter').textContent = `${currentRule + 1} / ${total}`;
+
+  // Nav dots
+  let dots = '';
+  for (let i = 0; i < total; i++) {
+    const cls = i === currentRule ? 'active' : (i < currentRule ? 'visited' : '');
+    dots += `<button class="nav-dot ${cls}" onclick="jumpRule(${i})"></button>`;
+  }
+  document.getElementById('nav-dots').innerHTML = dots;
+
+  // Prev/next
+  document.getElementById('btn-prev').disabled = currentRule === 0;
+  const nextBtn = document.getElementById('btn-next');
+  if (currentRule === total - 1) {
+    nextBtn.textContent = 'Checklist →';
+    nextBtn.onclick = () => showScreen('screen-checklist');
+  } else {
+    nextBtn.textContent = 'Next →';
+    nextBtn.onclick = () => changeRule(1);
+  }
+
+  const catClass = {safety:'cat-safety', hygiene:'cat-hygiene', conduct:'cat-conduct', teamwork:'cat-teamwork'}[r.category];
+
+  document.getElementById('rule-content').innerHTML = `
+    <div class="rule-number">0${r.id}</div>
+    <div class="category-pill ${catClass}">${r.category}</div>
+    <div class="rule-title">${r.title}</div>
+
+    <div class="reveal-block">
+      <button class="reveal-trigger open" onclick="toggleReveal(this)">
+        <span>The Expectation</span><span class="icon">▾</span>
+      </button>
+      <div class="reveal-content open">
+        <div class="reveal-inner">${r.expectation}</div>
+      </div>
+    </div>
+
+    <div class="reveal-block">
+      <button class="reveal-trigger" onclick="toggleReveal(this)">
+        <span>Why It Matters</span><span class="icon">▾</span>
+      </button>
+      <div class="reveal-content">
+        <div class="reveal-inner">
+          <p>${r.why}</p>
+          <div class="industry-box">🍳 In Industry: ${r.industry}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal-block">
+      <button class="reveal-trigger" onclick="toggleReveal(this)">
+        <span>The Consequence</span><span class="icon">▾</span>
+      </button>
+      <div class="reveal-content">
+        <div class="reveal-inner">
+          <div class="consequence-box">⚠ ${r.consequence}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario-block">
+      <div class="scenario-label">Scenario</div>
+      <div class="scenario-question">${r.scenario.q}</div>
+      <div class="scenario-options">
+        ${r.scenario.options.map((o,i) => `
+          <button class="scenario-btn" onclick="answerScenario(this, ${o.correct}, '${escHtml(o.feedback)}')">${o.text}</button>
+        `).join('')}
+      </div>
+      <div class="scenario-feedback" id="scenario-fb"></div>
+    </div>
+  `;
+}
+
+function escHtml(str) {
+  return str.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+}
+
+function toggleReveal(btn) {
+  btn.classList.toggle('open');
+  const content = btn.nextElementSibling;
+  content.classList.toggle('open');
+}
+
+function changeRule(dir) {
+  currentRule = Math.max(0, Math.min(rules.length - 1, currentRule + dir));
+  renderRule();
+  window.scrollTo(0,0);
+}
+
+function jumpRule(i) {
+  currentRule = i;
+  renderRule();
+  window.scrollTo(0,0);
+}
+
+function answerScenario(btn, isCorrect, feedback) {
+  const allBtns = btn.closest('.scenario-options').querySelectorAll('.scenario-btn');
+  allBtns.forEach(b => b.disabled = true);
+  btn.classList.add(isCorrect ? 'correct' : 'wrong');
+  const fb = document.getElementById('scenario-fb');
+  fb.textContent = feedback;
+  fb.className = 'scenario-feedback show ' + (isCorrect ? 'correct' : 'wrong');
+}
+
+// ══════════════════════════
+// FILTER / BROWSE
+// ══════════════════════════
+const cats = ['all', 'safety', 'hygiene', 'conduct', 'teamwork'];
+let activeCat = 'all';
+
+function renderFilter() {
+  const tabsEl = document.getElementById('filter-tabs');
+  const cardsEl = document.getElementById('rule-cards');
+
+  tabsEl.innerHTML = cats.map(c => `
+    <button class="filter-tab ${c === activeCat ? 'active' : ''}" data-cat="${c}" onclick="setCat('${c}')">
+      ${c === 'all' ? 'All Rules' : c}
+    </button>
+  `).join('');
+
+  const filtered = activeCat === 'all' ? rules : rules.filter(r => r.category === activeCat);
+  const catClass = {safety:'cat-safety', hygiene:'cat-hygiene', conduct:'cat-conduct', teamwork:'cat-teamwork'};
+
+  cardsEl.innerHTML = filtered.map(r => `
+    <div class="rule-card" onclick="goToRule(${r.id - 1})">
+      <div>
+        <div style="margin-bottom:6px"><span class="category-pill ${catClass[r.category]}">${r.category}</span></div>
+        <h3>${r.title}</h3>
+        <p>${r.expectation.substring(0, 80)}…</p>
+      </div>
+      <div class="rule-card-arrow">→</div>
+    </div>
+  `).join('');
+}
+
+function setCat(cat) {
+  activeCat = cat;
+  renderFilter();
+}
+
+function goToRule(index) {
+  currentRule = index;
+  renderRule();
+  showScreen('screen-rules');
+}
+
+// ══════════════════════════
+// QUIZ
+// ══════════════════════════
+function startQuiz() {
+  quizIndex = 0;
+  quizScore = 0;
+  renderQuizQ();
+  showScreen('screen-quiz');
+}
+
+function renderQuizQ() {
+  const q = quizQuestions[quizIndex];
+  document.getElementById('quiz-progress-text').textContent = `Question ${quizIndex + 1} of ${quizQuestions.length}`;
+  document.getElementById('quiz-question').textContent = q.q;
+  document.getElementById('quiz-options').innerHTML = q.options.map((o, i) => `
+    <button class="quiz-opt" onclick="answerQuiz(this, ${i === q.correct}, '${escHtml(q.feedback)}')">${o}</button>
+  `).join('');
+  document.getElementById('quiz-feedback').className = 'quiz-feedback';
+  document.getElementById('quiz-feedback').textContent = '';
+  document.getElementById('quiz-next-btn').style.display = 'none';
+  quizAnswered = false;
+}
+
+function answerQuiz(btn, isCorrect, feedback) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const allBtns = document.querySelectorAll('.quiz-opt');
+  allBtns.forEach(b => b.disabled = true);
+  btn.classList.add(isCorrect ? 'correct' : 'wrong');
+  if (isCorrect) quizScore++;
+  const fb = document.getElementById('quiz-feedback');
+  fb.textContent = feedback;
+  fb.className = 'quiz-feedback show ' + (isCorrect ? 'correct' : 'wrong');
+  const nextBtn = document.getElementById('quiz-next-btn');
+  nextBtn.style.display = 'block';
+  if (quizIndex === quizQuestions.length - 1) {
+    nextBtn.textContent = 'See Results →';
+    nextBtn.onclick = showResults;
+  } else {
+    nextBtn.textContent = 'Next Question →';
+    nextBtn.onclick = nextQuizQ;
+  }
+}
+
+function nextQuizQ() {
+  quizIndex++;
+  renderQuizQ();
+}
+
+function showResults() {
+  const pct = quizScore / quizQuestions.length;
+  document.getElementById('results-score').textContent = `${quizScore}/${quizQuestions.length}`;
+  let msg = '';
+  if (pct === 1) msg = "Perfect score. You understand what's expected — now make sure your actions match.";
+  else if (pct >= 0.6) msg = "Good effort. Review the rules you missed — those are the ones most likely to catch you out in a real kitchen.";
+  else msg = "Go back through the rules, especially the scenarios. These aren't tricks — they're real situations you'll face.";
+  document.getElementById('results-message').textContent = msg;
+  showScreen('screen-results');
+}
+
+// ══════════════════════════
+// CHECKLIST
+// ══════════════════════════
+function renderChecklist() {
+  const container = document.getElementById('checklist-items');
+  container.innerHTML = rules.map((r, i) => {
+    const state = checklistState[i];
+    const itemClass = state === 'yes' ? 'checked' : state === 'no' ? 'needs-work' : '';
+    const tick = state === 'yes' ? '✓' : state === 'no' ? '!' : '';
+    const catClass = {safety:'cat-safety', hygiene:'cat-hygiene', conduct:'cat-conduct', teamwork:'cat-teamwork'}[r.category];
+    return `
+      <div class="checklist-item ${itemClass}" id="cli-${i}">
+        <div class="check-box" id="clb-${i}">${tick}</div>
+        <div class="checklist-item-text">
+          <strong>${r.title}</strong>
+          <span>${r.expectation.substring(0, 60)}…</span>
+          <div style="margin-top:6px"><span class="category-pill ${catClass}" style="font-size:10px">${r.category}</span></div>
+        </div>
+        <div class="checklist-toggle-area">
+          <button class="toggle-btn yes" onclick="setCheck(${i}, 'yes', event)">✓ I do this</button>
+          <button class="toggle-btn no" onclick="setCheck(${i}, 'no', event)">! Work on this</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+  updateChecklistSummary();
+}
+
+function setCheck(i, val, event) {
+  event.stopPropagation();
+  checklistState[i] = checklistState[i] === val ? null : val;
+  renderChecklist();
+}
+
+function updateChecklistSummary() {
+  const yes = checklistState.filter(s => s === 'yes').length;
+  const no = checklistState.filter(s => s === 'no').length;
+  const blank = checklistState.filter(s => s === null).length;
+  document.getElementById('cs-yes').textContent = yes;
+  document.getElementById('cs-no').textContent = no;
+  document.getElementById('cs-blank').textContent = blank;
+}
+
+// ══════════════════════════
+// INIT
+// ══════════════════════════
+renderFilter();
+renderChecklist();
+</script>
+</body>
+</html>
